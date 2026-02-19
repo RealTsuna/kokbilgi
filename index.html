@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kök Bilgi - Öz-Türkçe Ansiklopedi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Noto+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --turkuaz: #40E0D0;
+            --turkuaz-koyu: #20B2AA;
+            --turkuaz-acik: #E0FFFF;
+            --beyaz: #FFFFFF;
+            --gri: #F5F5F5;
+            --koyu: #2F4F4F;
+            --altin: #FFD700;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            background: linear-gradient(135deg, var(--turkuaz-acik) 0%, var(--beyaz) 100%);
+            color: var(--koyu);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--turkuaz) 0%, var(--turkuaz-koyu) 100%);
+            padding: 2rem 0;
+            box-shadow: 0 4px 20px rgba(64, 224, 208, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--beyaz);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            letter-spacing: 2px;
+        }
+        
+        .logo span {
+            color: var(--altin);
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box input {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--beyaz);
+            border-radius: 30px;
+            background: rgba(255,255,255,0.2);
+            color: var(--beyaz);
+            font-size: 1rem;
+            width: 300px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .search-box input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .search-box input:focus {
+            background: var(--beyaz);
+            color: var(--koyu);
+        }
+        
+        nav {
+            background: var(--beyaz);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-item {
+            padding: 0.5rem 1.5rem;
+            background: var(--turkuaz-acik);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: var(--turkuaz-koyu);
+            border: 2px solid transparent;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background: var(--turkuaz);
+            color: var(--beyaz);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(64, 224, 208, 0.4);
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        
+        .category-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .category-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .category-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--beyaz) 0%, var(--turkuaz-acik) 100%);
+            border-radius: 20px;
+            border: 3px solid var(--turkuaz);
+        }
+        
+        .category-header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--turkuaz-koyu);
+            margin-bottom: 1rem;
+        }
+        
+        .category-header p {
+            font-size: 1.1rem;
+            color: var(--koyu);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .entries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .entry-card {
+            background: var(--beyaz);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        
+        .entry-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(64, 224, 208, 0.3);
+            border-color: var(--turkuaz);
+        }
+        
+        .entry-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--turkuaz-acik) 0%, var(--turkuaz) 100%);
+        }
+        
+        .entry-content {
+            padding: 1.5rem;
+        }
+        
+        .entry-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: var(--turkuaz-koyu);
+            margin-bottom: 0.5rem;
+        }
+        
+        .entry-text {
+            color: var(--koyu);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+        
+        .tooltip-link {
+            color: var(--turkuaz-koyu);
+            border-bottom: 2px dotted var(--turkuaz);
+            cursor: pointer;
+            position: relative;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .tooltip-link:hover {
+            background: var(--turkuaz-acik);
+            padding: 0 4px;
+            border-radius: 4px;
+        }
+        
+        .tooltip {
+            position: fixed;
+            background: var(--beyaz);
+            border: 3px solid var(--turkuaz);
+            border-radius: 15px;
+            padding: 1rem;
+            width: 300px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 10000;
+            display: none;
+            pointer-events: none;
+        }
+        
+        .tooltip img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tooltip h4 {
+            color: var(--turkuaz-koyu);
+            margin-bottom: 0.3rem;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .tooltip p {
+            font-size: 0.9rem;
+            color: var(--koyu);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background: var(--beyaz);
+            max-width: 800px;
+            margin: 5% auto;
+            padding: 3rem;
+            border-radius: 20px;
+            position: relative;
+            border: 5px solid var(--turkuaz);
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--turkuaz-koyu);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .close-btn:hover {
+            background: var(--turkuaz);
+            color: var(--beyaz);
+        }
+        
+        .modal-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--turkuaz-koyu);
+            margin-bottom: 1rem;
+            border-bottom: 3px solid var(--turkuaz);
+            padding-bottom: 0.5rem;
+        }
+        
+        .modal-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin: 1rem 0;
+            border: 3px solid var(--turkuaz-acik);
+        }
+        
+        .modal-text {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--koyu);
+        }
+        
+        footer {
+            background: var(--turkuaz-koyu);
+            color: var(--beyaz);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 5rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .search-box input {
+                width: 250px;
+            }
+            
+            .nav-content {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            .entries-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                margin: 10% 1rem;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">Kök <span>Bilgi</span></div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Ara... (örn: Tengri, Kam, Orhun)">
+            </div>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="nav-content">
+            <div class="nav-item active" onclick="showCategory('dil')">Türk Dili</div>
+            <div class="nav-item" onclick="showCategory('cografya')">Türk Coğrafyası</div>
+            <div class="nav-item" onclick="showCategory('gelenek')">Türk Gelenekleri</div>
+            <div class="nav-item" onclick="showCategory('mitoloji')">Türk Mitolojisi</div>
+        </div>
+    </nav>
+    
+    <main>
+        <section id="dil" class="category-section active">
+            <div class="category-header">
+                <h1>Türk Dili</h1>
+                <p>Altay'dan çıkıştan bu yana Türkçenin saf hali. Arapça ve Farsça etkisi olmadan önceki kök sözcükler, yazıtlar ve alfabeler.</p>
+            </div>
+            <div class="entries-grid" id="dil-grid"></div>
+        </section>
+        
+        <section id="cografya" class="category-section">
+            <div class="category-header">
+                <h1>Türk Coğrafyası</h1>
+                <p>Anadolu öncesi Türk yurdu. Altay'dan Ötüken'e, bozkırlardan kutsal dağlara uzanan coğrafya.</p>
+            </div>
+            <div class="entries-grid" id="cografya-grid"></div>
+        </section>
+        
+        <section id="gelenek" class="category-section">
+            <div class="category-header">
+                <h1>Türk Gelenekleri</h1>
+                <p>Göçebe yaşamdan kurultaylara, konukseverlikten savaş adetlerine kadar toplumsal yaşamın kuralları.</p>
+            </div>
+            <div class="entries-grid" id="gelenek-grid"></div>
+        </section>
+        
+        <section id="mitoloji" class="category-section">
+            <div class="category-header">
+                <h1>Türk Mitolojisi</h1>
+                <p>Tengricilik inancı, Üç Dünya modeli, kam geleneği ve mitolojik varlıklar.</p>
+            </div>
+            <div class="entries-grid" id="mitoloji-grid"></div>
+        </section>
+    </main>
+    
+    <div id="tooltip" class="tooltip"></div>
+    
+    <div id="modal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title" class="modal-title"></h2>
+            <img id="modal-image" class="modal-image" src="" alt="">
+            <div id="modal-text" class="modal-text"></div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Kök Bilgi</div>
+            <p>Öz-Türkçe Ansiklopedi | Altay'dan Anadolu'ya uzanan yolculuk</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                Görseller: Wikimedia Commons | Akademik Kaynaklar
+            </p>
+        </div>
+    </footer>
+    
+    <script>
+        const database = {
+            dil: [
+                {
+                    id: 'orhun',
+                    title: 'Orhun Türkçesi',
+                    summary: 'MÖ 8. yüzyılda Göktürk Kağanlığı döneminde kullanılan, en eski yazılı Türkçe kaynakların dili.',
+                    content: 'Orhun Türkçesi, Göktürk Kağanlığı döneminde (MÖ 552-745) kullanılan ve <span class="tooltip-link" data-id="tonyukuk">Tonyukuk</span>, <span class="tooltip-link" data-id="bilgekagan">Bilge Kağan</span> ve <span class="tooltip-link" data-id="kultigin">Kültigin</span> yazıtlarında görülen en eski yazılı Türkçe formudur. Bu dil, <span class="tooltip-link" data-id="gokturkalfabesi">Göktürk Alfabesi</span> ile yazılmıştır. Söz dizimi açısından SOV (Özne-Nesne-Yüklem) yapısına sahiptir. Sözcüklerde ünlü uyumu vardır. En belirgin özelliği, Arapça ve Farsça etkisinin olmamasıdır.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Orkhon_inscriptions.jpg/800px-Orkhon_inscriptions.jpg'
+                },
+                {
+                    id: 'yenisey',
+                    title: 'Yenisey Yazıtları',
+                    summary: 'MÖ 7. yüzyıldan itibaren Yenisey Nehri havzasında bırakılmış, Göktürkçe öncesi Türkçe yazıtlar.',
+                    content: 'Yenisey Yazıtları, <span class="tooltip-link" data-id="gokturkalfabesi">Göktürk Alfabesi</span> ile yazılmış olan ve MÖ 7. yüzyıldan MS 10. yüzyıla kadar uzanan döneme ait yazıtlardır. Bu yazıtlar, <span class="tooltip-link" data-id="orhun">Orhun Türkçesi</span>nden daha eski dil özellikleri taşır. Çoğunlukla mezar taşları (balbal) üzerine yazılmışlardır.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Yenisey_inscription.jpg/800px-Yenisey_inscription.jpg'
+                },
+                {
+                    id: 'gokturkalfabesi',
+                    title: 'Göktürk Alfabesi',
+                    summary: 'Türklerin kendi kök yazı sistemi. 38 harfli, sağdan sola yazılan, runik karakterlerden oluşur.',
+                    content: 'Göktürk Alfabesi (Orhun Alfabesi), Türklerin kendi kök yazı sistemidir. <span class="tooltip-link" data-id="orhun">Orhun Yazıtları</span>nda kullanılmıştır. 38 harften oluşur. Sağdan sola yazılır. Harfler runik (çizgili) yapıdadır. Ünlüler: a, ä, ı, i, o, ö, u, ü. Ünsüzler: b, d, g, k, l, m, n, ŋ, p, r, s, t, z, ç, ş, y. Bu alfabe, sonradan gelen Arap alfabesinden tamamen bağımsızdır.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Old_Turkic_script.png/800px-Old_Turkic_script.png'
+                },
+                {
+                    id: 'talas',
+                    title: 'Talas Yazıtları',
+                    summary: 'Talas Vadisi\'nde bulunan, Karluk ve Uygur dönemine ait Göktürkçe yazıtlar.',
+                    content: 'Talas Yazıtları, günümüz Kazakistan ve Kırgızistan sınırları içindeki Talas Vadisi\'nde bulunmuştur. Bu yazıtlar <span class="tooltip-link" data-id="gokturkalfabesi">Göktürk Alfabesi</span> ile yazılmış olup, Karluk ve erken Uygur dönemine (8-9. yüzyıl) aittir. <span class="tooltip-link" data-id="orhun">Orhun Türkçesi</span> ile benzerlik gösterir ancak yerel lehçe özellikleri taşır.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Talas_inscription.jpg/800px-Talas_inscription.jpg'
+                },
+                {
+                    id: 'uygurca',
+                    title: 'Eski Uygurca',
+                    summary: 'Uygur Kağanlığı ve sonrası dönemde kullanılan, Göktürkçeden evrilmiş yazı dili.',
+                    content: 'Eski Uygurca, 8. yüzyıldan itibaren Uygur Kağanlığı\'nda ve sonrasında kullanılan dildir. <span class="tooltip-link" data-id="orhun">Orhun Türkçesi</span>nden evrilmiştir. İlk dönemde <span class="tooltip-link" data-id="gokturkalfabesi">Göktürk Alfabesi</span> kullanılmış, sonradan Uygur alfabesi (Sogd kökenli) benimsenmiştir. Budist ve Maniheist metinlerin dili olmuştur.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Uyghur_manuscript.jpg/800px-Uyghur_manuscript.jpg'
+                },
+                {
+                    id: 'koksozcuk',
+                    title: 'Kök Sözcükler',
+                    summary: 'Arapça ve Farsça etkisi olmadan önceki saf Türkçe kelime haznesi.',
+                    content: 'Kök Sözcükler, Türkçenin Arapça ve Farsça etkisi görmeden önceki saf kelime haznesidir. Örnekler: <span class="tooltip-link" data-id="tengri">Tengri</span> (Tanrı), <span class="tooltip-link" data-id="kut">Kut</span> (kutsal güç), <span class="tooltip-link" data-id="budun">Budun</span> (halk), <span class="tooltip-link" data-id="el">El</span> (ülke, millet), <span class="tooltip-link" data-id="kan">Kan</span> (kan, soy), <span class="tooltip-link" data-id="oz">Öz</span> (öz, asıl). Bu sözcükler <span class="tooltip-link" data-id="orhun">Orhun Yazıtları</span>nda sıkça görülür.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Orkhon_inscriptions.jpg/800px-Orkhon_inscriptions.jpg'
+                }
+            ],
+            cografya: [
+                {
+                    id: 'altay',
+                    title: 'Altay Dağları',
+                    summary: 'Türklerin ata yurdu, dünyanın merkezi sayılan kutsal dağlar.',
+                    content: 'Altay Dağları, Türklerin ata yurdu ve <span class="tooltip-link" data-id="tengri">Tengri</span> inancının merkezidir. "Altay" sözcüğü "Altın" (gold) kökenlidir. MÖ 17.000 civarında bu bölgeden batıya ve güneye göçler başlamıştır. <span class="tooltip-link" data-id="ergenekon">Ergenekon</span> efsanesi bu dağlarla bağlantılıdır. Günümüzde Rusya, Kazakistan, Çin ve Moğolistan sınırları içindedir.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Altai_Mountains.jpg/800px-Altai_Mountains.jpg'
+                },
+                {
+                    id: 'otuken',
+                    title: 'Ötüken',
+                    summary: 'Göktürklerin kutsal ormanı ve başkent bölgesi. Türklerin dünyanın merkezi saydığı yer.',
+                    content: 'Ötüken (Orhun), Göktürk Kağanlığı\'nın merkezi ve kutsal bölgesidir. <span class="tooltip-link" data-id="tonyukuk">Tonyukuk</span> Yazıtı\'nda "Ötüken yışda kalmış olursam, ordu yışda kalmış olursam..." diye bahsedilir. Burası Türklerin dünyanın merkezi saydığı, <span class="tooltip-link" data-id="tengri">Tengri</span>\'nin lütufkâr davrandığı kutsal ormandır. Günümüz Moğolistan\'ında Orhun Nehri havzasındadır.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Orkhon_Valley.jpg/800px-Orkhon_Valley.jpg'
+                },
+                {
+                    id: 'bozkir',
+                    title: 'Bozkır',
+                    summary: 'Türklerin binlerce yıl yaşadığı, göçebe hayatın merkezi olan stepler.',
+                    content: 'Bozkır (Step), Türklerin binlerce yıl yaşadığı, at ve hayvancılık kültürünün geliştiği geniş otlaklardır. <span class="tooltip-link" data-id="tengri">Tengri</span>\'nin gökyüzünden baktığı bu sınırsız arazi, Türklerin özgürlük anlayışının temelidir. <span class="tooltip-link" data-id="otuken">Ötüken</span> ve <span class="tooltip-link" data-id="altay">Altay</span> çevresindeki bozkırlar Türk tarihinin beşiğidir.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Mongolian_steppe.jpg/800px-Mongolian_steppe.jpg'
+                },
+                {
+                    id: 'baykal',
+                    title: 'Baykal Gölü',
+                    summary: 'Kuzeydeki kutsal deniz, Türk mitolojisinde önemli yer tutan büyük göl.',
+                    content: 'Baykal Gölü (Baikal), Türk mitolojisinde kutsal sayılan büyük tatlı su gölüdür. "Baykal" eski Türkçede "Zengin Göl" anlamına gelir. <span class="tooltip-link" data-id="tengri">Tengri</span>\'nin yarattığı bu göl, <span class="tooltip-link" data-id="yersu">Yer-Su</span> inancının merkezlerindendir. Göç yollarında önemli bir duraktır.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Lake_Baikal.jpg/800px-Lake_Baikal.jpg'
+                },
+                {
+                    id: 'seyhun',
+                    title: 'Seyhun ve Ceyhun',
+                    summary: 'Orta Asya\'nın iki büyük nehri, Türk coğrafyasının sınırlayıcıları.',
+                    content: 'Seyhun (Sır Derya) ve Ceyhun (Amu Derya), Orta Asya\'nın iki büyük nehridir. Eski Türkler bu nehirleri dünyanın sınırları olarak görürdü. Aralarındaki bölge (Maveraünnehir) Türk-İslam kültürünün geliştiği yer olmuştur. Ancak saf dönemde bu bölge <span class="tooltip-link" data-id="bozkir">Bozkır</span> kültürünün bir parçasıydı.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Syr_Darya.jpg/800px-Syr_Darya.jpg'
+                },
+                {
+                    id: 'ergenekon',
+                    title: 'Ergenekon',
+                    summary: 'Efsanevi vatan, Türklerin demir dağlar arasından çıkışı.',
+                    content: 'Ergenekon, Türklerin <span class="tooltip-link" data-id="altay">Altay</span> dağları çevresinde demir dağlar arasında kaldığı ve sonradan çıktığı efsanevi vatandır. Bu efsane, Türklerin zorlukları aşma ve yeniden doğuşunu sembolize eder. <span class="tooltip-link" data-id="tonyukuk">Tonyukuk</span> ve diğer yazıtlarda bu bölgeden bahsedilir.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Altai_Mountains.jpg/800px-Altai_Mountains.jpg'
+                }
+            ],
+            gelenek: [
+                {
+                    id: 'konuk',
+                    title: 'Konuk-Kudde',
+                    summary: 'Kutsal konukseverlik. Konuğa yapılan hakaret, eve yapılmış sayılır.',
+                    content: 'Konuk-Kudde, Türk geleneğinde kutsal konukseverlik demektir. Konuk, <span class="tooltip-link" data-id="tengri">Tengri</span>\'nin gönderdiği bir elçi olarak görülür. "Konuk evden şikayetçi çıkmaz" ilkesi vardır. Konuğa yapılan hakaret, ev sahibine ve <span class="tooltip-link" data-id="kut">kut</span>\'una yapılmış sayılır. Bu gelenek <span class="tooltip-link" data-id="bozkir">Bozkır</span> yaşamının temelidir.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Yurt_interior.jpg/800px-Yurt_interior.jpg'
+                },
+                {
+                    id: 'kurultay',
+                    title: 'Kurultay',
+                    summary: 'Boyların bir araya geldiği, devlet işlerinin görüşüldüğü büyük toplantı.',
+                    content: 'Kurultay (Kurulta), Türk boylarının bir araya gelerek devlet işlerini görüştüğü, <span class="tooltip-link" data-id="kan">kağan</span> seçtiği büyük toplantıdır. <span class="tooltip-link" data-id="bilgekagan">Bilge Kağan</span> ve <span class="tooltip-link" data-id="tonyukuk">Tonyukuk</span>\'un yazıtlarında bahsedilir. Demokratik karar almanın en eski örneklerindendir. Tüm <span class="tooltip-link" data-id="budun">budun</span> (halk) temsil edilir.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Kurultay.jpg/800px-Kurultay.jpg'
+                },
+                {
+                    id: 'savas',
+                    title: 'Savaş Adetleri',
+                    summary: 'Tegin, Subaşı, Cengaver gibi askeri rütbeler ve savaş kuralları.',
+                    content: 'Türk savaş adetleri kurallı ve onurluydu. <span class="tooltip-link" data-id="tegin">Tegin</span> (komutan), <span class="tooltip-link" data-id="subaşı">Subaşı</span> (binbaşı), <span class="tooltip-link" data-id="cengaver">Cengaver</span> (savaşçı) gibi rütbeler vardı. Savaş öncesi <span class="tooltip-link" data-id="kam">kam</span> dualar okurdu. Esirler iyi davranılırdı. Kadınlar da savaşa katılırdı. <span class="tooltip-link" data-id="tengri">Tengri</span> adına savaşılır, <span class="tooltip-link" data-id="kut">kut</span> korunurdu.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Turkic_warrior.jpg/800px-Turkic_warrior.jpg'
+                },
+                {
+                    id: 'gocbe',
+                    title: 'Göçebe Yaşam',
+                    summary: 'Otağ, keçe, at ve koyun üzerine kurulu yaşam tarzı.',
+                    content: 'Göçebe yaşam, Türklerin <span class="tooltip-link" data-id="bozkir">Bozkır</span>\'da sürdürdüğü, <span class="tooltip-link" data-id="otağ">otağ</span> (çadır) ve <span class="tooltip-link" data-id="kece">keçe</span> üzerine kurulu yaşam tarzıdır. Hayvancılık (at, koyun, sığır) temel geçim kaynağıydı. <span class="tooltip-link" data-id="tengri">Tengri</span>\'nin gökyüzüne, <span class="tooltip-link" data-id="yersu">Yer-Su</span>\'nun toprağa hükmettiği bu yaşamda doğayla uyum önemliydi.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Yurt.jpg/800px-Yurt.jpg'
+                },
+                {
+                    id: 'tore',
+                    title: 'Törü ve Yasa',
+                    summary: 'Toplumsal kurallar, soy bağları ve adalet sistemi.',
+                    content: 'Törü, Türklerin geleneksel hukuk ve toplumsal kurallarıdır. <span class="tooltip-link" data-id="kan">Kağan</span>\'ın <span class="tooltip-link" data-id="kut">kut</span>\'u ile koruduğu bu kurallar, soy (urug) bağlarını düzenler. Cinayet, hırsızlık gibi suçlar kan davası veya tazminat ile çözülürdü. <span class="tooltip-link" data-id="kurultay">Kurultay</span>\'da güncellenirdi.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Turkic_law.jpg/800px-Turkic_law.jpg'
+                },
+                {
+                    id: 'beslenme',
+                    title: 'Beslenme ve Kımız',
+                    summary: 'Et, süt, kımız ve bozkır mutfağının temelleri.',
+                    content: 'Türk beslenmesi hayvancılığa dayalıydı. Et, süt, <span class="tooltip-link" data-id="kımız">kımız</span> (kıpık) temel besindi. At sütünden yapılan kımız, kutsal içki sayılırdı. <span class="tooltip-link" data-id="tengri">Tengri</span>\'ye sunulan kımız, <span class="tooltip-link" data-id="kam">kam</span> törenlerinde kullanılırdı. Kurutulmuş et (kak) ve yoğurt da yaygındı.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Kumis.jpg/800px-Kumis.jpg'
+                }
+            ],
+            mitoloji: [
+                {
+                    id: 'tengri',
+                    title: 'Tengri (Kök Tengri)',
+                    summary: 'Gök Tanrı, evrenin tek yaratıcısı ve en yüce varlık. Kişiselleştirilmez.',
+                    content: '<span class="tooltip-link" data-id="tengri">Tengri</span> (Kök Tengri), Türk mitolojisinde evrenin tek yaratıcısıdır. Mavi gökyüzü ile özdeştir. Kişiselleştirilmez, cinsiyetsizdir. <span class="tooltip-link" data-id="orhun">Orhun Yazıtları</span>\'nda "Tengri buyurduğu için..." diye başlar. <span class="tooltip-link" data-id="kan">Kağan</span>\'ın <span class="tooltip-link" data-id="kut">kut</span>\'u Tengri\'den gelir. Üç Dünya\'nın (Üst, Orta, Alt) sahibidir.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Tengri_symbol.jpg/800px-Tengri_symbol.jpg'
+                },
+                {
+                    id: 'ulgen',
+                    title: 'Ülgen',
+                    summary: 'İyilik iyesi, Üst Dünya\'nın koruyucusu, Tengri\'nin yardımcısı.',
+                    content: '<span class="tooltip-link" data-id="ulgen">Ülgen</span>, <span class="tooltip-link" data-id="tengri">Tengri</span>\'nin sağ kolu, iyilik iyesidir. Üst Dünya\'da (Gök\'ün 17. katında) yaşar. Beyaz renkle sembolize edilir. <span class="tooltip-link" data-id="kam">Kam</span>\'lar ruh yolculuğunda onunla iletişim kurar. İnsanlara bereket ve sağlık verir.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Ulgen.jpg/800px-Ulgen.jpg'
+                },
+                {
+                    id: 'erlik',
+                    title: 'Erlik (Erlik Han)',
+                    summary: 'Alt Dünya\'nın hükümdarı, kötülüklerin ve ölülerin efendisi.',
+                    content: '<span class="tooltip-link" data-id="erlik">Erlik</span> (Erlik Han), Alt Dünya\'nın (Yeraltı) hükümdarıdır. <span class="tooltip-link" data-id="tengri">Tengri</span>\'nin karşıtı değil, düzenin bir parçasıdır. Ölülerin ruhlarını yargılar. Siyah renkte, demir tahtta oturur. <span class="tooltip-link" data-id="kam">Kam</span>lar hastalık ruhlarını ondan geri almak için mücadele eder.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Erlik.jpg/800px-Erlik.jpg'
+                },
+                {
+                    id: 'kam',
+                    title: 'Kam (Şaman)',
+                    summary: 'Ruhlar alemiyle iletişim kuran, hastalık iyileştiren, kehanet yapan kutsal kişi.',
+                    content: '<span class="tooltip-link" data-id="kam">Kam</span> (Şaman), <span class="tooltip-link" data-id="tengri">Tengri</span> ile insanlar arasında aracılık eden kutsal kişidir. <span class="tooltip-link" data-id="davul">Şaman Davulu</span> ve <span class="tooltip-link" data-id="cura">Cura</span> (asa) kullanır. Ruh yolculuğu (sığınç) yaparak Üst Dünya\'ya veya Alt Dünya\'ya gider. <span class="tooltip-link" data-id="dunyaağacı">Dünya Ağacı</span>\'nı tırmanır. Doğum, ölüm, hastalık törenlerinde görev alır.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Shaman.jpg/800px-Shaman.jpg'
+                },
+                {
+                    id: 'yersu',
+                    title: 'Yer-Su İyesi',
+                    summary: 'Yeraltı ve su kaynaklarının koruyucu ruhları.',
+                    content: '<span class="tooltip-link" data-id="yersu">Yer-Su</span>, yeraltı ve su kaynaklarının koruyucu ruhlarıdır. <span class="tooltip-link" data-id="tengri">Tengri</span>\'nin karşıtı değil, tamamlayıcısıdır. Dağların, nehirlerin, göllerin her birinin bir iyesi (ruhu) vardır. <span class="tooltip-link" data-id="kam">Kam</span>lar bu ruhlarla iletişim kurar. Doğaya zarar vermek Yer-Su\'yu kızdırır.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Yer_su.jpg/800px-Yer_su.jpg'
+                },
+                {
+                    id: 'dunyaağacı',
+                    title: 'Dünya Ağacı (Bayırgın)',
+                    summary: 'Gökyüzüne uzanan, üç dünyayı birbirine bağlayan kutsal ağaç.',
+                    content: '<span class="tooltip-link" data-id="dunyaağacı">Dünya Ağacı</span> (Bayırgın), <span class="tooltip-link" data-id="tengri">Tengri</span>\'nin gökyüzüne uzanan, Üç Dünya\'yı birbirine bağlayan kutsal ağaçtır. <span class="tooltip-link" data-id="kam">Kam</span>lar ruh yolculuğunda bu ağacı tırmanır. Gövdesi Orta Dünya\'da, dalları Üst Dünya\'da, kökleri Alt Dünya\'dadır. Genellikle kayın veya çam ağacıdır.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/World_tree.jpg/800px-World_tree.jpg'
+                },
+                {
+                    id: 'börü',
+                    title: 'Börü (Kurt)',
+                    summary: 'Türklerin atası sayılan, kutsal hayvan ve totem.',
+                    content: '<span class="tooltip-link" data-id="börü">Börü</span> (Kurt), Türklerin atası ve kutsal hayvanıdır. <span class="tooltip-link" data-id="asena">Asena</span> efsanesine göre Türk soyunun kurucusudur. <span class="tooltip-link" data-id="tengri">Tengri</span>\'nin yeryüzündeki temsilcisi sayılır. Gri kurt en kutsalıdır. Sürü halinde yaşaması, Türklerin birlik anlayışını sembolize eder.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Wolf.jpg/800px-Wolf.jpg'
+                },
+                {
+                    id: 'alkarısı',
+                    title: 'Al Karısı',
+                    summary: 'Kırmızı elbiseli, çocukları koruyan veya kızdığında zarar veren peri.',
+                    content: '<span class="tooltip-link" data-id="alkarısı">Al Karısı</span> (Albastı), kırmızı elbiseli, uzun saçlı bir peridir. Çocukları ve doğum yapan kadınları korur, ancak kızdığında zarar verir. <span class="tooltip-link" data-id="kam">Kam</span>lar onu iyileştirmek için özel törenler yapar. <span class="tooltip-link" data-id="tengri">Tengri</span>\'nin emriyle hareket eder.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Alkarisi.jpg/800px-Alkarisi.jpg'
+                }
+            ]
+        };
+        
+        const tooltips = {
+            'tonyukuk': { title: 'Tonyukuk', text: 'Göktürk devlet adamı ve yazıt sahibi. Bilge Kağan\'ın danışmanı.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Tonyukuk.jpg/400px-Tonyukuk.jpg' },
+            'bilgekagan': { title: 'Bilge Kağan', text: 'Göktürk Kağanlığı\'nın en büyük hükümdarlarından. Orhun Yazıtları\'nın sahibi.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Bilge_Khagan.jpg/400px-Bilge_Khagan.jpg' },
+            'kultigin': { title: 'Kültigin', text: 'Bilge Kağan\'ın kardeşi, ünlü komutan. Anıtsal mezarı Orhun Vadisi\'ndedir.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Kultigin.jpg/400px-Kultigin.jpg' },
+            'gokturkalfabesi': { title: 'Göktürk Alfabesi', text: '38 harfli, sağdan sola yazılan Türk runik alfabesi.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Old_Turkic_script.png/400px-Old_Turkic_script.png' },
+            'orhun': { title: 'Orhun', text: 'Göktürk Kağanlığı\'nın merkezi ve kutsal bölgesi.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Orkhon_Valley.jpg/400px-Orkhon_Valley.jpg' },
+            'tengri': { title: 'Tengri', text: 'Gök Tanrı, evrenin tek yaratıcısı.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Sky.jpg/400px-Sky.jpg' },
+            'kut': { title: 'Kut', text: 'Kutsal güç, kağanlık yetkisi.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Light.jpg/400px-Light.jpg' },
+            'budun': { title: 'Budun', text: 'Halk, millet.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/People.jpg/400px-People.jpg' },
+            'el': { title: 'El', text: 'Ülke, millet, toprak.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Land.jpg/400px-Land.jpg' },
+            'kan': { title: 'Kan', text: 'Kan, soy, nesil.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Blood.jpg/400px-Blood.jpg' },
+            'oz': { title: 'Öz', text: 'Öz, asıl, özdeki.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Self.jpg/400px-Self.jpg' },
+            'ergenekon': { title: 'Ergenekon', text: 'Türklerin demir dağlar arasından çıkış efsanesi.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Altai_Mountains.jpg/400px-Altai_Mountains.jpg' },
+            'yersu': { title: 'Yer-Su', text: 'Yer ve suyun ruhları, koruyucu iyeler.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Water.jpg/400px-Water.jpg' },
+            'otağ': { title: 'Otağ', text: 'Çadır, konut.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Yurt.jpg/400px-Yurt.jpg' },
+            'kece': { title: 'Keçe', text: 'Yün keçe, çadır örtüsü.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Felt.jpg/400px-Felt.jpg' },
+            'kımız': { title: 'Kımız', text: 'At sütünden mayalanmış kutsal içki.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Kumis.jpg/400px-Kumis.jpg' },
+            'tegin': { title: 'Tegin', text: 'Komutan, prens.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Commander.jpg/400px-Commander.jpg' },
+            'subaşı': { title: 'Subaşı', text: 'Binbaşı, askeri rütbe.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Soldier.jpg/400px-Soldier.jpg' },
+            'cengaver': { title: 'Cengaver', text: 'Savaşçı, kahraman.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Warrior.jpg/400px-Warrior.jpg' },
+            'davul': { title: 'Şaman Davulu', text: 'Kamın ruh yolculuğunda kullandığı kutsal davul.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Drum.jpg/400px-Drum.jpg' },
+            'cura': { title: 'Cura', text: 'Kamın asası.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Staff.jpg/400px-Staff.jpg' },
+            'asena': { title: 'Asena', text: 'Kurt efsanesi, Türklerin atası.', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Wolf.jpg/400px-Wolf.jpg' }
+        };
+        
+        function showCategory(category) {
+            document.querySelectorAll('.category-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            
+            document.getElementById(category).classList.add('active');
+            event.target.classList.add('active');
+            
+            renderEntries(category);
+        }
+        
+        function renderEntries(category) {
+            const grid = document.getElementById(category + '-grid');
+            grid.innerHTML = '';
+            
+            database[category].forEach(entry => {
+                const card = document.createElement('div');
+                card.className = 'entry-card';
+                card.innerHTML = `
+                    <img src="${entry.image}" alt="${entry.title}" class="entry-image" onerror="this.src='https://via.placeholder.com/800x400/40E0D0/FFFFFF?text=${entry.title}'">
+                    <div class="entry-content">
+                        <h3 class="entry-title">${entry.title}</h3>
+                        <p class="entry-text">${entry.summary}</p>
+                    </div>
+                `;
+                card.onclick = () => openModal(entry);
+                grid.appendChild(card);
+            });
+        }
+        
+        function openModal(entry) {
+            document.getElementById('modal-title').textContent = entry.title;
+            document.getElementById('modal-image').src = entry.image;
+            document.getElementById('modal-text').innerHTML = entry.content;
+            document.getElementById('modal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            
+            setTimeout(activateTooltips, 100);
+        }
+        
+        function closeModal(e) {
+            if (!e || e.target.id === 'modal' || e.target.className === 'close-btn') {
+                document.getElementById('modal').style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+        
+        function activateTooltips() {
+            const tooltip = document.getElementById('tooltip');
+            
+            document.querySelectorAll('.tooltip-link').forEach(link => {
+                link.addEventListener('mouseenter', (e) => {
+                    const id = link.getAttribute('data-id');
+                    const data = tooltips[id];
+                    
+                    if (data) {
+                        tooltip.innerHTML = `
+                            <img src="${data.img}" alt="${data.title}" onerror="this.style.display='none'">
+                            <h4>${data.title}</h4>
+                            <p>${data.text}</p>
+                        `;
+                        tooltip.style.display = 'block';
+                        
+                        const rect = link.getBoundingClientRect();
+                        tooltip.style.left = rect.left + 'px';
+                        tooltip.style.top = (rect.bottom + 10) + 'px';
+                    }
+                });
+                
+                link.addEventListener('mouseleave', () => {
+                    tooltip.style.display = 'none';
+                });
+            });
+        }
+        
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            
+            if (term.length < 2) {
+                renderEntries('dil');
+                renderEntries('cografya');
+                renderEntries('gelenek');
+                renderEntries('mitoloji');
+                return;
+            }
+            
+            Object.keys(database).forEach(category => {
+                const entries = database[category].filter(entry => 
+                    entry.title.toLowerCase().includes(term) || 
+                    entry.summary.toLowerCase().includes(term)
+                );
+                
+                const grid = document.getElementById(category + '-grid');
+                grid.innerHTML = '';
+                
+                if (entries.length > 0) {
+                    entries.forEach(entry => {
+                        const card = document.createElement('div');
+                        card.className = 'entry-card';
+                        card.innerHTML = `
+                            <img src="${entry.image}" alt="${entry.title}" class="entry-image" onerror="this.src='https://via.placeholder.com/800x400/40E0D0/FFFFFF?text=${entry.title}'">
+                            <div class="entry-content">
+                                <h3 class="entry-title">${entry.title}</h3>
+                                <p class="entry-text">${entry.summary}</p>
+                            </div>
+                        `;
+                        card.onclick = () => openModal(entry);
+                        grid.appendChild(card);
+                    });
+                    
+                    document.querySelectorAll('.category-section').forEach(s => s.classList.remove('active'));
+                    document.getElementById(category).classList.add('active');
+                }
+            });
+        });
+        
+        renderEntries('dil');
+        renderEntries('cografya');
+        renderEntries('gelenek');
+        renderEntries('mitoloji');
+    </script>
+</body>
+</html>
